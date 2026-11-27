@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chọn Linh Kiện PC | Tra cứu, so sánh, tư vấn linh kiện máy tính</title>
+<meta name="description" content="Website hỗ trợ tra cứu, so sánh giá và thông số, tư vấn lựa chọn linh kiện máy tính cá nhân theo nhu cầu và ngân sách.">
+<meta name="theme-color" content="#04060C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="gridlines"></div></div>
+
+<header class="nav glass" id="nav">
+  <a class="brand" href="#top" data-go="top" aria-label="Chọn Linh Kiện PC, về đầu trang">
+    <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC4FF"/><stop offset="1" stop-color="#2B7BFF"/></linearGradient></defs><rect x="6" y="6" width="16" height="16" rx="4" fill="url(#lg)"/><rect x="10" y="10" width="8" height="8" rx="2" fill="#04060C"/><g stroke="#5CA8FF" stroke-width="2" stroke-linecap="round"><path d="M10 2v4M14 2v4M18 2v4M10 22v4M14 22v4M18 22v4M2 10h4M2 14h4M2 18h4M22 10h4M22 14h4M22 18h4"/></g></svg>
+    Chọn Linh Kiện PC
+  </a>
+  <nav class="links" id="links" aria-label="Điều hướng chính">
+    <a href="#tra-cuu" data-go="tra-cuu">Tra cứu</a>
+    <a href="#so-sanh" data-go="so-sanh">So sánh <span class="badge" id="navCount" hidden>0</span></a>
+    <a href="#tu-van" data-go="tu-van">Tư vấn</a>
+    <a href="#loi-ich" data-go="loi-ich">Lợi ích</a>
+    <a href="#faq" data-go="faq">FAQ</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="links">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg>
+  </button>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill glass"><i></i>Tra cứu · So sánh · Tư vấn</span>
+      <h1>Chọn linh kiện máy tính <em>đúng nhu cầu</em>, đúng ngân sách</h1>
+      <p class="lead">Xem thông số và giá của CPU, GPU, RAM, mainboard, SSD, HDD, nguồn và case. Đặt chúng cạnh nhau để so sánh, rồi nhận cấu hình gợi ý đã kiểm tra tương thích. Bạn không cần là dân kỹ thuật.</p>
+      <form class="hero-search glass" id="heroSearch" role="search" autocomplete="off">
+        <input id="heroQ" type="search" placeholder="Tìm linh kiện: RTX 5060, Ryzen 5, DDR5…" aria-label="Tìm linh kiện">
+        <button class="btn" type="submit">Tìm kiếm</button>
+      </form>
+      <div class="quick"><span>Thử nhanh:</span>
+        <button type="button" data-q="RTX 5060">RTX 5060</button>
+        <button type="button" data-q="Ryzen 5">Ryzen 5</button>
+        <button type="button" data-q="DDR5">DDR5</button>
+        <button type="button" data-q="1TB">SSD 1TB</button>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#tu-van" data-go="tu-van">Nhận tư vấn cấu hình</a>
+        <a class="btn glassy" href="#so-sanh" data-go="so-sanh">So sánh linh kiện</a>
+      </div>
+      <div class="hero-meta"><span>8 nhóm linh kiện</span><span>So sánh tối đa 3 món</span><span>Tự kiểm tra tương thích</span></div>
+    </div>
+    <div class="stage" aria-label="Minh họa cấu hình gợi ý và so sánh">
+      <div class="hc build glass auto">
+        <h3>Cấu hình gợi ý <span class="tag">Chơi game · 25 triệu</span></h3>
+        <ul class="bl" id="heroBuild"></ul>
+        <div class="tot"><span style="color:var(--muted);font-size:13px">Tổng linh kiện</span><b id="heroTotal"></b></div>
+      </div>
+      <div class="hc cmp glass">
+        <h3>So sánh GPU <span class="tag">Điểm hiệu năng</span></h3>
+        <div id="heroCmp"></div>
+      </div>
+      <div class="hc chip glass"><span>Tương thích</span><b>✓ Socket · RAM · Nguồn</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRA CỨU ================= -->
+<section class="sec" id="tra-cuu">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill glass" style="width:max-content">Tra cứu linh kiện</span>
+      <h2>Tìm đúng món bạn cần trong vài giây</h2>
+      <p>Chọn nhóm linh kiện, gõ tên hoặc dùng bộ lọc hãng và mức giá. Bấm “+ So sánh” để đưa linh kiện vào bảng so sánh.</p>
+    </div>
+    <div class="tabs rv" id="tabs" role="group" aria-label="Nhóm linh kiện"></div>
+    <div class="help glass rv" id="help"></div>
+    <div class="filters rv">
+      <label class="field search">Tìm theo tên
+        <input id="q" type="search" placeholder="Ví dụ: Ryzen, RTX, Kingston…" autocomplete="off"></label>
+      <label class="field">Hãng<select id="fBrand"></select></label>
+      <label class="field">Giá tối đa<select id="fMax">
+        <option value="0">Không giới hạn</option>
+        <option value="2000000">Đến 2 triệu</option>
+        <option value="5000000">Đến 5 triệu</option>
+        <option value="10000000">Đến 10 triệu</option>
+        <option value="20000000">Đến 20 triệu</option>
+        <option value="40000000">Đến 40 triệu</option>
+      </select></label>
+      <label class="field">Sắp xếp<select id="fSort">
+        <option value="price-asc">Giá tăng dần</option>
+        <option value="price-desc">Giá giảm dần</option>
+        <option value="power-desc">Hiệu năng giảm dần</option>
+        <option value="value-desc">Đáng tiền nhất</option>
+      </select></label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn glassy" id="more" type="button" hidden>Xem thêm linh kiện</button></div>
+  </div>
+</section>
+
+<!-- ================= SO SÁNH ================= -->
+<section class="sec" id="so-sanh">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill glass" style="width:max-content">So sánh linh kiện</span>
+      <h2>Đặt cạnh nhau để thấy món nào hơn</h2>
+      <p>Bảng so sánh đánh dấu ✓ ở giá trị tốt nhất của từng dòng và tính số điểm trên mỗi triệu đồng. Bảng đang mở sẵn ba card đồ họa làm ví dụ, bạn có thể thay bằng món khác.</p>
+    </div>
+    <div class="cc glass rv">
+      <label class="field">Nhóm<select id="cmpCat"></select></label>
+      <label class="field">Linh kiện<select id="cmpProd"></select></label>
+      <button class="btn" id="cmpAdd" type="button">Thêm vào so sánh</button>
+      <button class="btn glassy" id="cmpClear" type="button">Xoá hết</button>
+    </div>
+    <div class="tray" id="tray" aria-live="polite"></div>
+    <div id="cmpOut"></div>
+  </div>
+</section>
+
+<!-- ================= TƯ VẤN ================= -->
+<section class="sec" id="tu-van">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill glass" style="width:max-content">Tư vấn lựa chọn</span>
+      <h2>Nói bạn dùng máy làm gì, phần còn lại để chúng tôi lo</h2>
+      <p>Chọn nhu cầu và ngân sách. Hệ thống thử nhiều tổ hợp tương thích rồi giữ lại tổ hợp có điểm phù hợp cao nhất trong ngân sách của bạn.</p>
+    </div>
+    <div class="adv">
+      <form class="panel glass sticky rv" id="advForm" onsubmit="return false">
+        <div class="fb">
+          <span class="lab" id="useLab">Bạn dùng máy để làm gì?</span>
+          <div class="cg" role="radiogroup" aria-labelledby="useLab" id="useGrid"></div>
+        </div>
+        <div class="fb">
+          <div class="rr"><label class="lab" for="budget">Ngân sách</label><output id="budgetOut" for="budget"></output></div>
+          <input id="budget" type="range" min="8" max="100" step="1" value="25">
+          <div class="rs"><span>8 triệu</span><span>100 triệu</span></div>
+        </div>
+        <div class="fb">
+          <span class="lab" id="brandLab">Hãng CPU ưu tiên</span>
+          <div class="seg" role="radiogroup" aria-labelledby="brandLab">
+            <label class="choice"><input type="radio" name="brand" value="auto" checked><span class="box"><b>Tự động</b></span></label>
+            <label class="choice"><input type="radio" name="brand" value="Intel"><span class="box"><b>Intel</b></span></label>
+            <label class="choice"><input type="radio" name="brand" value="AMD"><span class="box"><b>AMD</b></span></label>
+          </div>
+        </div>
+        <div class="fb">
+          <label class="check"><input type="checkbox" id="needHdd">Thêm ổ HDD để lưu trữ dữ liệu</label>
+        </div>
+      </form>
+      <div class="panel glass result rv" id="advOut" aria-live="polite" style="--d:.1s"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LỢI ÍCH ================= -->
+<section class="sec" id="loi-ich">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill glass" style="width:max-content">Lợi ích</span>
+      <h2>Mua đúng ngay từ lần đầu</h2>
+      <p>Thay vì mở hàng chục tab và tự đối chiếu từng thông số, bạn có mọi thứ ở một nơi.</p>
+    </div>
+    <div class="ben">
+      <article class="bc glass lift rv">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Tiết kiệm thời gian</h3>
+        <p>Thông số, giá và điểm hiệu năng nằm chung một bảng. Không phải mở nhiều trang để đối chiếu.</p>
+      </article>
+      <article class="bc glass lift rv" style="--d:.08s">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M17 14h.01"/></svg></div>
+        <h3>Tiết kiệm chi phí</h3>
+        <p>Chỉ số điểm trên mỗi triệu đồng cho thấy món nào đáng tiền, tránh trả thêm cho phần bạn không dùng.</p>
+      </article>
+      <article class="bc glass lift rv" style="--d:.16s">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+        <h3>Đúng nhu cầu</h3>
+        <p>Cấu hình gợi ý ưu tiên phần quan trọng với việc bạn làm: game, văn phòng, đồ họa hay lập trình.</p>
+      </article>
+      <article class="bc glass lift rv" style="--d:.24s">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></div>
+        <h3>Tránh mua nhầm</h3>
+        <p>Socket, loại RAM, công suất nguồn và kích thước case được kiểm tra trước khi gợi ý cho bạn.</p>
+      </article>
+    </div>
+    <div class="who glass rv">
+      <h3>Dành cho ai?</h3>
+      <p>Bấm vào nhóm của bạn để nhận ngay một cấu hình gợi ý phù hợp.</p>
+      <div class="pers">
+        <button class="btn glassy" type="button" data-persona="student">Học sinh, sinh viên</button>
+        <button class="btn glassy" type="button" data-persona="office">Nhân viên văn phòng</button>
+        <button class="btn glassy" type="button" data-persona="gamer">Game thủ</button>
+        <button class="btn glassy" type="button" data-persona="creator">Sáng tạo nội dung, lập trình</button>
+        <button class="btn glassy" type="button" data-persona="upgrade">Nâng cấp máy cũ</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="sec" id="bat-dau">
+  <div class="wrap">
+    <div class="cta glass auto rv">
+      <h2>Sẵn sàng chọn linh kiện cho chiếc máy tiếp theo?</h2>
+      <p>Mất chưa đến một phút để nhận cấu hình gợi ý. Miễn phí, không cần đăng ký.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#tu-van" data-go="tu-van">Nhận tư vấn ngay</a>
+        <a class="btn glassy" href="#tra-cuu" data-go="tra-cuu">Tra cứu linh kiện</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill glass" style="width:max-content">Câu hỏi thường gặp</span>
+      <h2>Những điều người mới hay thắc mắc</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b style="color:var(--ink)">Đề tài:</b> Xây dựng website hỗ trợ tra cứu, so sánh và tư vấn lựa chọn linh kiện máy tính cá nhân.</p>
+    <p>Thông số, điểm hiệu năng và giá trong trang là dữ liệu mẫu để minh họa. Giá thực tế thay đổi theo cửa hàng và thời điểm.</p>
+  </div>
+</footer>
+
+<div class="cbar glass" id="cbar" role="region" aria-label="Thanh so sánh">
+  <span id="cbarText"></span>
+  <button class="btn sm" type="button" id="cbarGo">Xem so sánh</button>
+</div>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
